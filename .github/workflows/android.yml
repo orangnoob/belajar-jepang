@@ -46,7 +46,7 @@ jobs:
       - name: Resolve app version
         shell: bash
         run: |
-          VERSION_NAME="0.1.0"
+          VERSION_NAME="0.2.0"
           VERSION_CODE=$((GITHUB_RUN_NUMBER + 1))
           APK_NAME="Nihongo-${VERSION_NAME}-build-${GITHUB_RUN_NUMBER}.apk"
           RELEASE_TAG="nihongo-v${VERSION_NAME}-build.${GITHUB_RUN_NUMBER}"
