@@ -19,6 +19,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.webkit.WebViewAssetLoader
+import androidx.webkit.WebViewClientCompat
 import java.io.File
 import java.io.FileOutputStream
 
@@ -58,10 +60,16 @@ class MainActivity : ComponentActivity() {
         }
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
         webView.addJavascriptInterface(DownloadBridge(), "AndroidDownloads")
-        webView.webViewClient = object : WebViewClient() {
+        val assetLoader = WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
+        webView.webViewClient = object : WebViewClientCompat() {
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): android.webkit.WebResourceResponse? {
+                return assetLoader.shouldInterceptRequest(request.url) ?: super.shouldInterceptRequest(view, request)
+            }
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val uri = request.url
-                if (uri.scheme == "file" || uri.host == "localhost") return false
+                if (uri.host == "appassets.androidplatform.net" || uri.scheme == "file") return false
                 if (uri.scheme == "http" || uri.scheme == "https") {
                     return try {
                         startActivity(Intent(Intent.ACTION_VIEW, uri))
@@ -104,7 +112,7 @@ class MainActivity : ComponentActivity() {
 
         setContentView(webView)
         if (savedInstanceState == null) {
-            webView.loadUrl("file:///android_asset/index.html")
+            webView.loadUrl("https://appassets.androidplatform.net/assets/index.html")
         } else {
             webView.restoreState(savedInstanceState) ?: webView.loadUrl("file:///android_asset/index.html")
         }
