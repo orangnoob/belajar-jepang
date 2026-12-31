@@ -66,6 +66,13 @@
   }
   body.nihongo-mobile-ui .tabbar button:active { transform: scale(.96); }
   body.nihongo-mobile-ui .tabbar .mobile-more-button { position: relative; }
+  body.nihongo-mobile-ui .mobile-more-symbol {
+    display: grid;
+    place-items: center;
+    height: 20px;
+    font: 700 22px/10px var(--sans);
+    letter-spacing: 1px;
+  }
   body.nihongo-mobile-ui .tabbar .mobile-more-button.on::before {
     content: "";
     position: absolute;
