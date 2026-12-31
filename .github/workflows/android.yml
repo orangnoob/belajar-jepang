@@ -1,0 +1,93 @@
+name: Nihongo Android CI and Latest Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nihongo-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Nihongo APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Resolve app version
+        shell: bash
+        run: |
+          VERSION_NAME="0.1.0"
+          VERSION_CODE=$((GITHUB_RUN_NUMBER + 1))
+          APK_NAME="Nihongo-${VERSION_NAME}-build-${GITHUB_RUN_NUMBER}.apk"
+          RELEASE_TAG="nihongo-v${VERSION_NAME}-build.${GITHUB_RUN_NUMBER}"
+          echo "VERSION_NAME=${VERSION_NAME}" >> "${GITHUB_ENV}"
+          echo "VERSION_CODE=${VERSION_CODE}" >> "${GITHUB_ENV}"
+          echo "APK_NAME=${APK_NAME}" >> "${GITHUB_ENV}"
+          echo "RELEASE_TAG=${RELEASE_TAG}" >> "${GITHUB_ENV}"
+          echo "Building Nihongo ${VERSION_NAME} (versionCode ${VERSION_CODE})"
+
+      - name: Build release APK
+        working-directory: android
+        run: gradle --no-daemon clean assembleRelease -PVERSION_NAME="${VERSION_NAME}" -PVERSION_CODE="${VERSION_CODE}"
+
+      - name: Verify and name APK
+        shell: bash
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "${APK}"
+          cp "${APK}" "${APK_NAME}"
+          sha256sum "${APK_NAME}"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nihongo-${{ env.VERSION_NAME }}-APK
+          path: ${{ env.APK_NAME }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish latest GitHub Release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          target_commitish: ${{ github.sha }}
+          name: Nihongo v${{ env.VERSION_NAME }} (build ${{ github.run_number }})
+          body: |
+            Automated Android release for commit ${{ github.sha }}.
+
+            - APK: ${{ env.APK_NAME }}
+            - Built by GitHub Actions
+          prerelease: false
+          make_latest: true
+          files: ${{ env.APK_NAME }}
