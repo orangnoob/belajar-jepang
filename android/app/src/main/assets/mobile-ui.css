@@ -1,0 +1,260 @@
+@media (max-width: 760px) {
+  body.nihongo-mobile-ui .topbar {
+    height: 62px;
+    padding-left: 12px;
+    padding-right: 14px;
+    box-shadow: 0 3px 16px rgba(58, 64, 52, .035);
+  }
+  body.nihongo-mobile-ui .mobile-toggle { display: none; }
+  body.nihongo-mobile-ui .breadcrumb { gap: 7px; font-size: 10px; }
+  body.nihongo-mobile-ui .breadcrumb > span:first-of-type { display: none; }
+  body.nihongo-mobile-ui .breadcrumb strong { font-size: 12px; }
+  body.nihongo-mobile-ui .topbar-actions { gap: 5px; }
+  body.nihongo-mobile-ui .content-layout {
+    padding: 20px 14px calc(112px + env(safe-area-inset-bottom));
+    gap: 18px;
+  }
+  body.nihongo-mobile-ui .page-heading { align-items: flex-start; margin-bottom: 18px; }
+  body.nihongo-mobile-ui .page-heading h1 { font-size: clamp(25px, 7vw, 30px); line-height: 1.22; }
+  body.nihongo-mobile-ui .page-heading p { max-width: 34ch; line-height: 1.65; }
+  body.nihongo-mobile-ui .hero { min-height: 292px; border-radius: 16px; }
+  body.nihongo-mobile-ui .hero-content { padding: 23px 19px 20px; max-width: 88%; }
+  body.nihongo-mobile-ui .hero h2 { font-size: clamp(29px, 8vw, 35px); }
+  body.nihongo-mobile-ui .hero p { font-size: 12px; line-height: 1.75; }
+  body.nihongo-mobile-ui .hero-seal { display: none; }
+  body.nihongo-mobile-ui .stats-row { gap: 9px; margin: 15px 0 25px; }
+  body.nihongo-mobile-ui .stat { min-height: 82px; border-radius: 12px; padding: 11px 10px; }
+  body.nihongo-mobile-ui .stat-icon { width: 34px; height: 34px; border-radius: 10px; }
+  body.nihongo-mobile-ui .section-heading { align-items: flex-start; }
+  body.nihongo-mobile-ui .section-heading h2 { font-size: 19px; }
+  body.nihongo-mobile-ui .panel,
+  body.nihongo-mobile-ui .practice-card { padding: 17px; border-radius: 13px; }
+  body.nihongo-mobile-ui .primary-button,
+  body.nihongo-mobile-ui .secondary-button,
+  body.nihongo-mobile-ui .ghost-button { min-height: 44px; }
+  body.nihongo-mobile-ui .field { min-height: 44px; }
+  body.nihongo-mobile-ui .field input { min-height: 42px; }
+  body.nihongo-mobile-ui .tabbar {
+    display: flex;
+    align-items: stretch;
+    min-height: 66px;
+    padding: 6px 7px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(255, 254, 250, .96);
+    border-top: 1px solid rgba(215, 218, 204, .9);
+    box-shadow: 0 -8px 26px rgba(58, 64, 52, .07);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  body.nihongo-mobile-ui .tabbar button {
+    flex: 1;
+    min-width: 0;
+    min-height: 49px;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 2px;
+    border-radius: 11px;
+    font-size: 9px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #929887;
+    transition: color .16s, background .16s, transform .16s;
+  }
+  body.nihongo-mobile-ui .tabbar button .ic { width: 20px; height: 20px; }
+  body.nihongo-mobile-ui .tabbar button.on {
+    color: var(--coral-d);
+    background: var(--coral-bg);
+  }
+  body.nihongo-mobile-ui .tabbar button:active { transform: scale(.96); }
+  body.nihongo-mobile-ui .tabbar .mobile-more-button { position: relative; }
+  body.nihongo-mobile-ui .tabbar .mobile-more-button.on::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    width: 18px;
+    height: 2px;
+    border-radius: 3px;
+    background: var(--coral);
+  }
+  body.nihongo-mobile-ui .mobile-fab {
+    position: fixed;
+    z-index: 76;
+    right: 16px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 54px;
+    height: 54px;
+    padding: 0 17px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 18px;
+    color: #fff;
+    background: var(--coral);
+    box-shadow: 0 8px 24px rgba(157, 81, 56, .28);
+    font: 700 12px var(--sans);
+    letter-spacing: .1px;
+    transition: transform .16s, box-shadow .16s, opacity .16s;
+  }
+  body.nihongo-mobile-ui .mobile-fab:active { transform: scale(.95); }
+  body.nihongo-mobile-ui .mobile-fab[hidden] { display: none; }
+  body.nihongo-mobile-ui .mobile-fab .mobile-fab-mark {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: 8px;
+    font: 600 17px var(--serif);
+  }
+  body.nihongo-mobile-ui #toTop { right: 15px; bottom: calc(148px + env(safe-area-inset-bottom)); }
+  body.nihongo-mobile-ui .toast-root {
+    bottom: calc(145px + env(safe-area-inset-bottom));
+    right: 12px;
+    left: 12px;
+  }
+  body.nihongo-mobile-ui .drawer.mobile-sheet {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    max-height: min(82dvh, 680px);
+    padding: 11px 18px calc(22px + env(safe-area-inset-bottom));
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -18px 55px rgba(50, 56, 38, .2);
+    animation: nihongo-sheet-in .24s cubic-bezier(.2,.7,.2,1);
+  }
+  body.nihongo-mobile-ui .drawer-scrim.mobile-sheet-scrim {
+    z-index: 90;
+    background: rgba(36, 43, 35, .42);
+    backdrop-filter: blur(4px);
+  }
+  body.nihongo-mobile-ui .mobile-sheet-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 5px;
+    background: #d8dccd;
+    margin: 2px auto 18px;
+  }
+  body.nihongo-mobile-ui .mobile-sheet-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  body.nihongo-mobile-ui .mobile-sheet-heading .eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--mut);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+  body.nihongo-mobile-ui .mobile-sheet-heading h2 {
+    font: 500 22px/1.3 var(--serif);
+    color: var(--ink);
+  }
+  body.nihongo-mobile-ui .mobile-sheet-close {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--ink2);
+    background: var(--card2);
+  }
+  body.nihongo-mobile-ui .mobile-sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  body.nihongo-mobile-ui .mobile-sheet-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    min-height: 68px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    text-align: left;
+    background: var(--card);
+    transition: background .15s, border-color .15s, transform .15s;
+  }
+  body.nihongo-mobile-ui .mobile-sheet-item:active {
+    transform: scale(.98);
+    background: var(--card2);
+    border-color: var(--line2);
+  }
+  body.nihongo-mobile-ui .mobile-sheet-symbol {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 11px;
+    color: var(--coral-d);
+    background: var(--coral-bg);
+    font: 600 18px var(--jp);
+  }
+  body.nihongo-mobile-ui .mobile-sheet-item:nth-child(3n+2) .mobile-sheet-symbol {
+    color: var(--sage-d);
+    background: var(--sage-bg);
+  }
+  body.nihongo-mobile-ui .mobile-sheet-item:nth-child(3n) .mobile-sheet-symbol {
+    color: var(--blue);
+    background: var(--blue-bg);
+  }
+  body.nihongo-mobile-ui .mobile-sheet-item strong {
+    display: block;
+    overflow: hidden;
+    color: var(--ink);
+    font-size: 11.5px;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+  }
+  body.nihongo-mobile-ui .mobile-sheet-item small {
+    display: block;
+    margin-top: 3px;
+    color: var(--mut);
+    font-size: 9px;
+    line-height: 1.4;
+  }
+  body.nihongo-mobile-ui .mobile-sheet-divider {
+    height: 1px;
+    margin: 17px 0 13px;
+    background: var(--line);
+  }
+  body.nihongo-mobile-ui .mobile-sheet-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  body.nihongo-mobile-ui .mobile-sheet-footer button {
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--ink2);
+    background: var(--card2);
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+@media (max-width: 380px) {
+  body.nihongo-mobile-ui .tabbar button { font-size: 8px; }
+  body.nihongo-mobile-ui .tabbar button .ic { width: 18px; height: 18px; }
+  body.nihongo-mobile-ui .mobile-sheet-grid { gap: 8px; }
+  body.nihongo-mobile-ui .mobile-sheet-item { padding: 9px; gap: 8px; }
+  body.nihongo-mobile-ui .mobile-sheet-symbol { width: 32px; height: 32px; }
+}
+@keyframes nihongo-sheet-in {
+  from { opacity: .6; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
