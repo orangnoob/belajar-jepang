@@ -15,6 +15,10 @@ android {
         versionName = providers.gradleProperty("VERSION_NAME").orElse("0.1.0").get()
     }
 
+    buildFeatures {
+        buildConfig = true
+    }
+
     buildTypes {
         release {
             // Same preview signing convention as KeepLife. Use a private release keystore for Play Store distribution.
