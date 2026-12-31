@@ -164,10 +164,10 @@ class MainActivity : ComponentActivity() {
                   window.__nihongoMobileAssetsInstalled = true;
                   var style = document.createElement('style');
                   style.id = 'nihongo-mobile-ui-style';
-                  style.textContent = atob('$cssBase64');
+                  style.textContent = decodeURIComponent(escape(atob('$cssBase64')));
                   document.head.appendChild(style);
                   var mobileScript = document.createElement('script');
-                  mobileScript.textContent = atob('$jsBase64');
+                  mobileScript.textContent = decodeURIComponent(escape(atob('$jsBase64')));
                   document.documentElement.appendChild(mobileScript);
                   mobileScript.remove();
                 })();
