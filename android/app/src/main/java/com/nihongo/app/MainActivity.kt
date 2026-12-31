@@ -84,6 +84,7 @@ class MainActivity : ComponentActivity() {
             override fun onPageFinished(view: WebView, url: String) {
                 super.onPageFinished(view, url)
                 installDownloadHandler()
+                installMobileUi()
             }
         }
         webView.webChromeClient = object : WebChromeClient() {
@@ -149,6 +150,32 @@ class MainActivity : ComponentActivity() {
             })();
         """.trimIndent()
         webView.evaluateJavascript(script, null)
+    }
+
+    private fun installMobileUi() {
+        try {
+            val css = assets.open("mobile-ui.css").bufferedReader().use { it.readText() }
+            val js = assets.open("mobile-ui.js").bufferedReader().use { it.readText() }
+            val cssBase64 = Base64.encodeToString(css.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
+            val jsBase64 = Base64.encodeToString(js.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
+            val script = """
+                (function() {
+                  if (window.__nihongoMobileAssetsInstalled) return;
+                  window.__nihongoMobileAssetsInstalled = true;
+                  var style = document.createElement('style');
+                  style.id = 'nihongo-mobile-ui-style';
+                  style.textContent = atob('$cssBase64');
+                  document.head.appendChild(style);
+                  var mobileScript = document.createElement('script');
+                  mobileScript.textContent = atob('$jsBase64');
+                  document.documentElement.appendChild(mobileScript);
+                  mobileScript.remove();
+                })();
+            """.trimIndent()
+            webView.evaluateJavascript(script, null)
+        } catch (error: Exception) {
+            Toast.makeText(this, "UI mobile tidak dapat dimuat: ${error.message}", Toast.LENGTH_LONG).show()
+        }
     }
 
     private inner class DownloadBridge {
