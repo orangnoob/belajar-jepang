@@ -10,6 +10,7 @@ Aplikasi Android untuk website pembelajaran bahasa Jepang **nihongo**, dibangun 
 - File picker Android digunakan untuk impor backup JSON.
 - Unduhan Blob dari browser (ekspor progres dan riwayat) diteruskan ke folder Downloads/Nihongo.
 - Ikon aplikasi dan splash screen menggunakan identitas visual Nihongo.
+- UI Android ditingkatkan khusus layar ponsel: bottom navigation, floating action button, dan bottom drawer sheet. Layout desktop website tetap dipertahankan.
 
 ## Fitur website yang dibawa
 
@@ -38,6 +39,6 @@ Workflow `.github/workflows/android.yml` mengikuti pola proyek `orangnoob/keepli
 - Trigger push dibatasi ke perubahan `android/**` atau workflow Android.
 - APK disimpan sebagai Actions Artifact.
 - Setiap build sukses pada `main` membuat GitHub Release baru dan mengatur release tersebut sebagai **Latest**; APK dilampirkan langsung.
-- Nama file APK: `Nihongo-0.1.0-build-N.apk`; tag: `nihongo-v0.1.0-build.N`.
+- Nama file APK: `Nihongo-0.2.0-build-N.apk`; tag: `nihongo-v0.2.0-build.N`.
 
 APK CI saat ini ditandatangani dengan debug keystore untuk instalasi dan pengujian sideload, bukan distribusi Play Store. Gunakan keystore privat dan GitHub Actions Secrets sebelum rilis produksi.
