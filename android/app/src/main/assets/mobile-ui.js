@@ -66,6 +66,7 @@
     var expected = desired.concat(more ? [more] : []);
     var current = Array.prototype.slice.call(bar.children);
     if (current.length !== expected.length || current.some(function (node, i) { return node !== expected[i]; })) {
+      while (bar.firstChild) bar.removeChild(bar.firstChild);
       desired.forEach(function (button) { bar.appendChild(button); });
       if (!more) {
         more = document.createElement('button');
@@ -73,7 +74,7 @@
         more.className = 'mobile-more-button';
         more.setAttribute('data-mobile-sheet', 'more');
         more.setAttribute('aria-label', 'Lainnya');
-        more.innerHTML = '<span class="mobile-more-symbol" aria-hidden="true">•••</span><span>Lainnya</span>';
+        more.innerHTML = '<span class="mobile-more-symbol" aria-hidden="true">···</span><span>Lainnya</span>';
       }
       bar.appendChild(more);
     }
@@ -139,8 +140,13 @@
       event.stopImmediatePropagation();
       var name = action.getAttribute('data-mobile-action');
       if (typeof window.closeDrawer === 'function') window.closeDrawer();
-      if (name === 'settings' && typeof window.ACT === 'object' && window.ACT.settings) window.ACT.settings();
-      else if (name === 'help' && typeof window.ACT === 'object' && window.ACT.help) window.ACT.help();
+      if (name === 'settings') {
+        var settingsButton = document.getElementById('nav-settings');
+        if (settingsButton) settingsButton.click();
+      } else if (name === 'help') {
+        var helpButton = document.getElementById('nav-help');
+        if (helpButton) helpButton.click();
+      }
       updateFabVisibility();
       return;
     }
